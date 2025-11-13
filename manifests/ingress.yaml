@@ -1,18 +1,17 @@
 apiVersion: networking.k8s.io/v1
-kind: Ingress
+kind: Ingress   
 metadata:
-  name: get-tasks-ingress
+  name: myapp-ingress
   annotations:
-    kubernetes.io/ingress.class: azure/application-gateway
-spec:
-  rules:
-  - host: get-tasks.devopsinsiders.online
-    http:
+    nginx.ingress.kubernetes.io/rewrite-target: /$1
+spec: 
+  rules:  
+  - http:
       paths:
-      - pathType: Prefix
-        path: "/"
+      - path: /(.*)
+        pathType: Prefix
         backend:
           service:
-            name: get-tasks
-            port: 
-              number: 80
+            name: myapp
+            port:
+              number: 8000
